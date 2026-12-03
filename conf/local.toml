@@ -1,0 +1,91 @@
+[app]
+debug = true
+timezone = "Asia/Shanghai"
+use_tz = true
+language = "en"
+
+allowed_hosts = [
+    "localhost",
+    "127.0.0.1",
+]
+
+csrf_trusted_origins = []
+csrf_cookie_secure = false
+session_cookie_secure = false
+secret_key = "123"
+
+
+[database]
+user = "postgres"
+password = "admin"
+host = "127.0.0.1"
+port = 5432
+connect_timeout = 5
+conn_max_age = 0
+atomic_requests = false
+
+
+[redis]
+host = "127.0.0.1"
+port = 6379
+password = ""
+
+[redis.task]
+db = 0
+prefix = "convec:tasks"
+consumer_group = "convec-runtime"
+
+
+[websocket]
+channel_layer = "redis"  # memory | redis
+redis_db = 1
+prefix = "convec"
+expiry = 60
+capacity = 100
+
+allowed_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+
+[cors]
+allow_credentials = true
+allowed_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+
+[logging]
+level = "INFO"
+to_file = true
+max_bytes = 10485760
+backup_count = 5
+
+
+[scheduler]
+coalesce = true
+max_instances = 3
+misfire_grace_time = 30
+min_interval_seconds = 60
+
+[scheduler.executors.default]
+type = "threadpool"
+max_workers = 20
+
+[scheduler.executors.processpool]
+type = "processpool"
+max_workers = 5
+
+[scheduler.lock]
+ttl = 60
+
+
+[control.loop]
+max_items = 500
+dispatching_timeout = 30
+
+[control.archive]
+retention_days = 30
+max_live_items = 10000
